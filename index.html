@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sweet Bite Bakery</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Root Variables */
+        :root {
+            --bg: #ffffff;
+            --muted: #6b7456;
+            --accent: #6b7d4f;
+            --accent-dark: #556339;
+            --ink: #2d3319;
+            --radius: 14px;
+            --max-w: 1200px;
+            --shadow: 0 10px 30px rgba(107, 125, 79, 0.08);
+            --shadow-lg: 0 18px 45px rgba(107, 125, 79, 0.12);
+        }
+
+        /* Global Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background: #f5f1e8;
+            font-family: "Inter", system-ui, sans-serif;
+            color: var(--ink);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--max-w);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Header */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: rgba(245, 241, 232, 0.95);
+            border-bottom: 1px solid rgba(107, 125, 79, 0.15);
+            transition: all 0.3s ease;
+        }
+
+        .site-header.scrolled {
+            box-shadow: var(--shadow);
+        }
+
+        /* Navigation */
+        .nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+            text-decoration: none;
+            padding: 0.5rem 0.9rem;
+            border-radius: 8px;
+            transition: all 0.2s ease;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            background: rgba(107, 125, 79, 0.15);
+            color: var(--accent);
+        }
+
+        /* Hamburger */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .hamburger .bar {
+            width: 24px;
+            height: 2px;
+            background: var(--ink);
+            margin: 5px 0;
+            border-radius: 2px;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 7rem 0 5rem;
+            background: linear-gradient(135deg, #f5f1e8 0%, #e8e3d4 100%);
+        }
+
+        .hero-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-copy {
+            max-width: 50%;
+            animation: fadeInUp 0.8s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 800;
+            margin-bottom: 1.2rem;
+            line-height: 1.1;
+            color: var(--ink);
+        }
+
+        .accent {
+            color: var(--accent);
+        }
+
+        .lead {
+            font-size: 1.15rem;
+            color: var(--muted);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2rem;
+            border-radius: var(--radius);
+            cursor: pointer;
+            border: none;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            text-decoration: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: var(--shadow);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Hero Image */
+        .hero-media {
+            position: relative;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+
+        .hero-media img {
+            width: 100%;
+            max-width: 520px;
+            border-radius: 20px;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.3s ease;
+        }
+
+        .hero-media:hover img {
+            transform: scale(1.02);
+        }
+
+        /* Floating Stats */
+        .floating-stat {
+            position: absolute;
+            background: white;
+            padding: 1rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-lg);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .stat-top {
+            top: 10%;
+            right: -5%;
+        }
+
+        .stat-bottom {
+            bottom: 15%;
+            left: -8%;
+        }
+
+        .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 5rem 0;
+        }
+
+        h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--ink);
+        }
+
+        /* Menu Grid */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .menu-item {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .menu-item:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-8px);
+        }
+
+        .menu-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .menu-item:hover img {
+            transform: scale(1.05);
+        }
+
+        .menu-content {
+            padding: 1.5rem;
+        }
+
+        .menu-item h3 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--ink);
+        }
+
+        .menu-item p {
+            color: var(--muted);
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--accent);
+        }
+
+        /* Reviews */
+        .reviews {
+            background: linear-gradient(135deg, #e8e3d4 0%, #f5f1e8 100%);
+        }
+
+        .review-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .review-box {
+            background: white;
+            padding: 2rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+        }
+
+        .review-box:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .review-text {
+            font-size: 1.05rem;
+            line-height: 1.7;
+            color: var(--ink);
+            margin-bottom: 1rem;
+        }
+
+        .reviewer {
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .stars {
+            color: #d4a847;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        .footer {
+            background: #3d4527;
+            color: white;
+            padding: 3rem 0;
+            text-align: center;
+        }
+
+        .footer h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            color: #c9d4a8;
+        }
+
+        .footer p {
+            margin: 0.5rem 0;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        /* Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Mobile Responsive */
+        @media (max-width: 900px) {
+            .hero-inner {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-copy {
+                max-width: 100%;
+            }
+
+            h1 {
+                font-size: 3rem;
+            }
+
+            .floating-stat {
+                display: none;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .nav-links {
+                display: none;
+            }
+
+            .nav-links.show {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: white;
+                padding: 2rem 1.5rem;
+                box-shadow: 0 -10px 30px rgba(0, 0, 0, 0.08);
+                border-radius: 20px 20px 0 0;
+            }
+
+            .hamburger {
+                display: block;
+            }
+
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            h2 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header class="site-header" id="site-header">
+        <div class="container">
+            <nav class="nav">
+                <div class="logo">Sweet Bite</div>
+                <ul class="nav-links" id="primary-menu">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#reviews">Reviews</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <button class="hamburger" id="hamburger" aria-expanded="false" aria-label="Toggle menu">
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                    <div class="bar"></div>
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-copy">
+                    <h1>Freshly Baked <span class="accent">Happiness</span></h1>
+                    <p class="lead">Delicious cakes, pastries, and bread made with love every single day. Experience the warmth of homemade goodness.</p>
+                    <a href="#menu" class="btn btn-primary">Explore Our Menu</a>
+                </div>
+                <div class="hero-media">
+                    <img src="https://images.unsplash.com/photo-1555507036-ab1f4038808a?w=600&h=700&fit=crop" alt="Fresh baked goods">
+                    <div class="floating-stat stat-top">
+                        <div class="stat-number">500+</div>
+                        <div class="stat-label">Happy Customers</div>
+                    </div>
+                    <div class="floating-stat stat-bottom">
+                        <div class="stat-number">100%</div>
+                        <div class="stat-label">Fresh Daily</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu">
+        <div class="container">
+            <h2 class="reveal">Our Delicious <span class="accent">Menu</span></h2>
+            <div class="menu-grid">
+                <div class="menu-item reveal">
+                    <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop" alt="Chocolate Cake">
+                    <div class="menu-content">
+                        <h3>Chocolate Cake</h3>
+                        <p>Rich, creamy, and freshly baked with premium cocoa.</p>
+                        <span class="price">$12</span>
+                    </div>
+                </div>
+
+                <div class="menu-item reveal">
+                    <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?w=400&h=300&fit=crop" alt="Donuts">
+                    <div class="menu-content">
+                        <h3>Artisan Donuts</h3>
+                        <p>Soft and sweet with various delicious toppings.</p>
+                        <span class="price">$5</span>
+                    </div>
+                </div>
+
+                <div class="menu-item reveal">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?w=400&h=300&fit=crop" alt="Fresh Bread">
+                    <div class="menu-content">
+                        <h3>Fresh Bread</h3>
+                        <p>Crispy outside, soft inside, baked to perfection.</p>
+                        <span class="price">$4</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section id="reviews" class="reviews">
+        <div class="container">
+            <h2 class="reveal">What Our <span class="accent">Customers Say</span></h2>
+            <div class="review-grid">
+                <div class="review-box reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Best bakery in town! Everything is fresh and absolutely delicious. The chocolate cake is to die for!"</p>
+                    <div class="reviewer">— Ali Rahman</div>
+                </div>
+                <div class="review-box reveal">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Amazing cakes and incredibly friendly service! This is my go-to place for special occasions."</p>
+                    <div class="reviewer">— Ayesha Khan</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <footer id="contact" class="footer">
+        <div class="container">
+            <h3>Get In Touch</h3>
+            <p>📧 sweetbite@gmail.com</p>
+            <p>📞 0300-1234567</p>
+            <p style="margin-top: 2rem; opacity: 0.6;">© 2024 Sweet Bite Bakery. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Navigation
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('primary-menu');
+        const siteHeader = document.getElementById('site-header');
+
+        if (hamburger && navLinks) {
+            hamburger.onclick = () => {
+                const open = hamburger.getAttribute('aria-expanded') === 'true';
+                hamburger.setAttribute('aria-expanded', !open);
+                navLinks.classList.toggle('show');
+                document.documentElement.style.overflow = open ? '' : 'hidden';
+            };
+
+            navLinks.addEventListener('click', (e) => {
+                if (e.target.tagName === 'A') {
+                    navLinks.classList.remove('show');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                    document.documentElement.style.overflow = '';
+                }
+            });
+        }
+
+        // Smooth Scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+
+        // Scroll Reveal
+        const revealElements = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+
+        revealElements.forEach(el => observer.observe(el));
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            siteHeader?.classList.toggle('scrolled', window.scrollY > 60);
+        });
+
+        // ESC closes mobile nav
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                navLinks?.classList.remove('show');
+                hamburger?.setAttribute('aria-expanded', 'false');
+                document.documentElement.style.overflow = '';
+            }
+        });
+    </script>
+
+</body>
+</html>
